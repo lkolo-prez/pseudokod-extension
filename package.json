@@ -1,0 +1,166 @@
+{
+  "name": "pseudokod-algorytmy-po",
+  "displayName": "Pseudokod Algorytmy - Politechnika Opolska",
+  "description": "Edukacyjne rozszerzenie do pseudokodu (notacja Mariusza Sobola) dla Politechniki Opolskiej. Podświetlanie składni, snippety i walidacja dla plików .alg",
+  "version": "1.0.0",
+  "publisher": "lkolo-prez",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lkolo-prez/algorytmy"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Education"
+  ],
+  "keywords": [
+    "pseudocode",
+    "pseudokod",
+    "algorithm",
+    "algorytmy",
+    "education",
+    "edukacja",
+    "sobol",
+    "teaching",
+    "learning",
+    "politechnika",
+    "opole",
+    "data structures",
+    "algorithms",
+    "polish",
+    "polski"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "pseudocode",
+        "aliases": [
+          "Pseudocode",
+          "pseudocode",
+          "Pseudokod"
+        ],
+        "extensions": [
+          ".alg",
+          ".pseudo",
+          ".pseudocode"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./images/file-icon.svg",
+          "dark": "./images/file-icon.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "pseudocode",
+        "scopeName": "source.pseudocode",
+        "path": "./syntaxes/pseudocode.tmLanguage.json"
+      },
+      {
+        "scopeName": "markdown.pseudocode.codeblock",
+        "path": "./syntaxes/pseudocode-markdown.json",
+        "injectTo": [
+          "text.html.markdown"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.pseudocode": "pseudocode"
+        }
+      }
+    ],
+    "snippets": [
+      {
+        "language": "pseudocode",
+        "path": "./snippets/pseudocode.json"
+      },
+      {
+        "language": "markdown",
+        "path": "./snippets/pseudocode-markdown.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "pseudocode.validateSyntax",
+        "title": "Pseudocode: Validate Syntax"
+      },
+      {
+        "command": "pseudocode.insertArrow",
+        "title": "Pseudocode: Insert Assignment Arrow (←)"
+      },
+      {
+        "command": "pseudocode.newAlgorithm",
+        "title": "Pseudocode: New Algorithm File"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "pseudocode.insertArrow",
+        "key": "ctrl+shift+a",
+        "mac": "cmd+shift+a",
+        "when": "editorTextFocus && editorLangId == pseudocode"
+      },
+      {
+        "command": "pseudocode.validateSyntax",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "editorTextFocus && editorLangId == pseudocode"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "pseudocode.validateSyntax",
+          "when": "editorLangId == pseudocode",
+          "group": "pseudocode"
+        },
+        {
+          "command": "pseudocode.insertArrow",
+          "when": "editorLangId == pseudocode",
+          "group": "pseudocode"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Pseudocode",
+      "properties": {
+        "pseudocode.validateOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically validate pseudocode syntax on file save"
+        },
+        "pseudocode.strictMode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable strict syntax validation (enforces braces, arrow operator, etc.)"
+        },
+        "pseudocode.showWarnings": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show warnings for style issues"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.75.0",
+    "@typescript-eslint/eslint-plugin": "^5.0.0",
+    "@typescript-eslint/parser": "^5.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.0.0",
+    "@vscode/vsce": "^2.0.0"
+  },
+  "dependencies": {}
+}

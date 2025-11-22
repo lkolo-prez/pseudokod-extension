@@ -1,0 +1,35 @@
+{
+  "Pseudocode Block": {
+    "prefix": "pseudocode",
+    "body": [
+      "```pseudocode",
+      "${1:algorithm Name(parameters) \\{}",
+      "\t${2:// code}",
+      "\\}",
+      "```"
+    ],
+    "description": "Insert pseudocode code block in Markdown"
+  },
+  "Algorithm in Markdown": {
+    "prefix": "algmd",
+    "body": [
+      "# ${1:Algorithm Name}",
+      "",
+      "```pseudocode",
+      "algorithm ${1:Name}(${2:parameters}) {",
+      "\t${3:// code}",
+      "}",
+      "```",
+      "",
+      "## Description",
+      "",
+      "${4:Description}",
+      "",
+      "## Complexity",
+      "",
+      "- Time: O(${5:n})",
+      "- Space: O(${6:1})"
+    ],
+    "description": "Create complete algorithm template in Markdown"
+  }
+}
